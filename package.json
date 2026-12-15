@@ -1,17 +1,17 @@
 {
-  "name": "inst377-week13-sampleapp-fa26",
+  "name": "pokemon-team-explorer",
   "version": "1.0.0",
-  "description": "Week 13 Sample app for Vercel Deployment",
-  "homepage": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26#readme",
+  "description": "A web application that allows users to explore Pokemon and build their own Pokemon team.",
+  "homepage": "https://github.com/mimibedeli/pokemon-team-explorer#readme",
   "bugs": {
-    "url": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26/issues"
+    "url": "https://github.com/mimibedeli/pokemon-team-explorer/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anmoldash98/inst377-week13-sampleapp-fa26.git"
+    "url": "git+https://github.com/mimibedeli/pokemon-team-explorer.git"
   },
   "license": "ISC",
-  "author": "Anmol Dash",
+  "author": "Michelle Melendez and Jennifer Iraheta",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
@@ -23,7 +23,6 @@
     "body-parser": "^2.4.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "nodemon": "^3.1.14",
-    "usa-state-validator": "^1.0.6"
+    "nodemon": "^3.1.14"
   }
 }

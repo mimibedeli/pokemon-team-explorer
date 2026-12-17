@@ -160,33 +160,40 @@ function calculateTeamStats(team) {
     };
 
     const typeCounts = {};
-
+    
     let totalBST = 0;
 
     team.forEach((pokemon) => {
         const data = pokemon.details;
 
         data.stats.forEach((stat) => {
+
             statTotals[stat.stat.name] += stat.base_stat;
             totalBST += stat.base_stat;
+
         });
 
         data.types.forEach((type) => {
+
             const typeName = type.type.name;
 
-            typeCounts[typeName] =
-                (typeCounts[typeName] || 0) + 1;
+            if (typeCounts[typeName]) {
+                typeCounts[typeName]++;
+            } else {
+                typeCounts[typeName] = 1;
+            }
+
         });
     });
 
-    const averages = {};
-
-    Object.keys(statTotals).forEach((stat) => {
-        averages[stat] = Math.round(
-            statTotals[stat] / team.length
-        );
-    });
-
+    const averages = {
+        hp: Math.round(statTotals.hp / team.length),
+        attack: Math.round(statTotals.attack / team.length),
+        defense: Math.round(statTotals.defense / team.length),
+        'special-attack': Math.round(statTotals['special-attack'] / team.length),
+        'special-defense': Math.round(statTotals['special-defense'] / team.length),
+        speed: Math.round(statTotals.speed / team.length)
+    };
 
     document.getElementById('averageBST').textContent =
         Math.round(totalBST / team.length);
@@ -194,25 +201,22 @@ function calculateTeamStats(team) {
     document.getElementById('uniqueTypes').textContent =
         Object.keys(typeCounts).length;
 
-    
     showTeamStatsChart(averages);
 
-   
-    const typeContainer =
-        document.getElementById('teamTypeBreakdown');
-
+    const typeContainer = document.getElementById('teamTypeBreakdown');
     typeContainer.innerHTML = '';
 
-    for (const type in typeCounts) {
-    const count = typeCounts[type];
+    Object.keys(typeCounts).forEach((type) => {
 
-    const badge = document.createElement('span');
-    badge.className = 'team-type-badge';
-    badge.textContent = type.toUpperCase() + ' (' + count + ')';
+        const badge = document.createElement('span');
+        badge.className = 'team-type-badge';
+        badge.textContent = type.toUpperCase() + ' (' + typeCounts[type] + ')';
 
-    typeContainer.appendChild(badge);
+        typeContainer.appendChild(badge);
+
+    });
 }
-}
+
 
 
 function showTeamStatsChart(averages) {

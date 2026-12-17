@@ -1,5 +1,6 @@
 var selectedPokemon;
 var pokemonChart;
+var teamStatsChart;
 
 async function searchPokemon() {
     const name = document.getElementById('pokemonSearch').value.toLowerCase();
@@ -64,37 +65,222 @@ function showPokemonChart(data) {
 }
 
 async function loadPokemonTeam() {
-    const res = await fetch('/api/team');
-    const data = await res.json();
-    document.getElementById('teamCount').innerHTML = data.length + '/6 Pokémon';
-    const pokemonTeam = document.getElementById('pokemonTeam');
-    pokemonTeam.innerHTML = '';
+    try {
+        const res = await fetch('/api/team');
 
-    data.forEach(async (pokemon) => {
-        const teamMember = document.createElement('div');
+        if (!res.ok) {
+            throw new Error('Unable to load team.');
+        }
 
-        const name = document.createElement('h3');
-        name.textContent = pokemon.pokemon_name;
+        const team = await res.json();
 
-        const res = await fetch('/api/pokemon/' + pokemon.pokemon_name);
-        const data = await res.json();
+        document.getElementById('teamCount').textContent =
+            team.length + '/6 Pokémon';
 
-        const image = document.createElement('img');
-        image.src = data.sprites.front_default;
-        image.alt = pokemon.pokemon_name;
-        
-        const button = document.createElement('button');
-        button.innerHTML = 'Remove';
-        button.onclick = function() {
-            removePokemon(pokemon.id);
-        };
+        document.getElementById('dashboardTeamCount').textContent =
+            team.length + '/6';
 
-        teamMember.appendChild(name);
-        teamMember.appendChild(image);
-        teamMember.appendChild(button);
-        pokemonTeam.appendChild(teamMember);
+        const pokemonTeam = document.getElementById('pokemonTeam');
+        pokemonTeam.innerHTML = '';
+
+        if (team.length === 0) {
+            pokemonTeam.innerHTML = '<p>Your team is currently empty!</p>';
+
+            document.getElementById('averageBST').textContent = '0';
+            document.getElementById('uniqueTypes').textContent = '0';
+            document.getElementById('teamTypeBreakdown').innerHTML =
+                '<p>Add Pokémon to see your team statistics!</p>';
+
+            if (teamStatsChart) {
+                teamStatsChart.destroy();
+                teamStatsChart = null;
+            }
+
+            return;
+        }
+
+        const pokemonData = await Promise.all(
+            team.map(async (pokemon) => {
+                const response = await fetch(
+                    '/api/pokemon/' + pokemon.pokemon_name
+                );
+
+                if (!response.ok) {
+                    throw new Error('Unable to load Pokémon information.');
+                }
+
+                return {
+                    ...pokemon,
+                    details: await response.json()
+                };
+            })
+        );
+
+        pokemonData.forEach((pokemon) => {
+            const teamMember = document.createElement('div');
+
+            const name = document.createElement('h3');
+            name.textContent = pokemon.pokemon_name;
+
+            const image = document.createElement('img');
+            image.src = pokemon.details.sprites.front_default;
+            image.alt = pokemon.pokemon_name;
+
+            const button = document.createElement('button');
+            button.textContent = 'Remove';
+
+            button.onclick = function() {
+                removePokemon(pokemon.id);
+            };
+
+            teamMember.appendChild(name);
+            teamMember.appendChild(image);
+            teamMember.appendChild(button);
+
+            pokemonTeam.appendChild(teamMember);
+        });
+
+        calculateTeamStats(pokemonData);
+
+    } catch (error) {
+        console.error(error);
+        alert('Unable to load your Pokémon team.');
+    }
+}
+
+function calculateTeamStats(team) {
+
+    const statTotals = {
+        hp: 0,
+        attack: 0,
+        defense: 0,
+        'special-attack': 0,
+        'special-defense': 0,
+        speed: 0
+    };
+
+    const typeCounts = {};
+
+    let totalBST = 0;
+
+    team.forEach((pokemon) => {
+        const data = pokemon.details;
+
+        data.stats.forEach((stat) => {
+            statTotals[stat.stat.name] += stat.base_stat;
+            totalBST += stat.base_stat;
+        });
+
+        data.types.forEach((type) => {
+            const typeName = type.type.name;
+
+            typeCounts[typeName] =
+                (typeCounts[typeName] || 0) + 1;
+        });
+    });
+
+    const averages = {};
+
+    Object.keys(statTotals).forEach((stat) => {
+        averages[stat] = Math.round(
+            statTotals[stat] / team.length
+        );
+    });
+
+
+    document.getElementById('averageBST').textContent =
+        Math.round(totalBST / team.length);
+
+    document.getElementById('uniqueTypes').textContent =
+        Object.keys(typeCounts).length;
+
+    
+    showTeamStatsChart(averages);
+
+   
+    const typeContainer =
+        document.getElementById('teamTypeBreakdown');
+
+    typeContainer.innerHTML = '';
+
+    for (const type in typeCounts) {
+    const count = typeCounts[type];
+
+    const badge = document.createElement('span');
+    badge.className = 'team-type-badge';
+    badge.textContent = type.toUpperCase() + ' (' + count + ')';
+
+    typeContainer.appendChild(badge);
+}
+}
+
+
+function showTeamStatsChart(averages) {
+
+    const ctx = document.getElementById('teamStatsChart');
+
+    if (teamStatsChart) {
+        teamStatsChart.destroy();
+    }
+
+    teamStatsChart = new Chart(ctx, {
+        type: 'bar',
+
+        data: {
+            labels: [
+                'HP',
+                'Attack',
+                'Defense',
+                'Sp. Attack',
+                'Sp. Defense',
+                'Speed'
+            ],
+
+            datasets: [{
+                label: 'Average Team Stats',
+
+                data: [
+                    averages.hp,
+                    averages.attack,
+                    averages.defense,
+                    averages['special-attack'],
+                    averages['special-defense'],
+                    averages.speed
+                ],
+
+                backgroundColor: [
+                    '#F4A6A6',
+                    '#E8B4CB',
+                    '#C5B4E8',
+                    '#A8C9E8',
+                    '#A9D6C0',
+                    '#F5D58B'
+                ],
+
+                borderColor: '#FFFFFF',
+                borderWidth: 2
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
     });
 }
+
+
 
 async function addPokemon() {
     const res = await fetch('/api/team', {

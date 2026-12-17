@@ -85,6 +85,21 @@ app.post('/api/team', async (req, res) => {
     });
     return;
   }
+  const team = await supabase.from('pokemon_team').select();
+  if (team.error) {
+    res.statusCode = 500;
+    res.json({
+      message: 'Unable to retrieve Pokemon team',
+    });
+    return;
+  }
+  if (team.data.length >= 6) {
+    res.statusCode = 400;
+    res.json({
+      message: 'Your team can only have 6 Pokémon',
+    });
+    return;
+  }
   const { data, error } = await supabase
     .from('pokemon_team')
     .insert([

@@ -4,7 +4,7 @@
 
 ## **Data Source**
 
-As mentioned before, one of the tools utilized is PokeAPI, a free public API that contains all Pokemon Informtion.
+As mentioned before, one of the tools utilized is PokeAPI, a free public API that contains all Pokemon Information.
 
 - _More information on API can be found here:_ https://pokeapi.co/about
 
@@ -24,6 +24,8 @@ As mentioned before, one of the tools utilized is PokeAPI, a free public API tha
 | Bootstrap Icons | Decorative Interface                                         |
 
 ## Installation and Setup
+
+Before starting, make sure Node.js (version 22 or newer) and npm are installed.
 
 ### 1. Clone the repository
 
@@ -47,9 +49,9 @@ npm install
 
 Create a file called .env in the main project directory. Add the following environment variables using your Supabase project URL and backend API key:
 
-`SUPABASE_URL=insert_superbase_url`
+`SUPABASE_URL=insert_supabase_url`
 
-`SUPABASE_KEY=insert_superbase_key`
+`SUPABASE_KEY=insert_supabase_key`
 
 **_The .env file contains sensitive information and is not meant to be uploaded to GitHub._**
 
@@ -77,7 +79,7 @@ npm start
 then, open your browser and visit:
 http://localhost:3000
 
-_If you encounter any issues up to this point, go back to the beginning of developers manual for retesting_
+_If you encounter any issues up to this point, go back to the beginning of the Developer Manual for retesting_
 
 ## **How to Use Page**
 
@@ -92,7 +94,7 @@ _If you encounter any issues up to this point, go back to the beginning of devel
 
 ## API Documentation
 
-The application uses Express.js to create API routes that communicate with PokeAPI and Supabase. These routes are what bring functionality to the web app by retrieving Pokemon information and allowing it to be viewed their, add Pokemon, and remove Pokemon.
+The application uses Express.js to create API routes that communicate with PokeAPI and Supabase. These routes are what bring functionality to the web app by retrieving Pokemon information and allowing it to be viewed there, add Pokemon, and remove Pokemon.
 
 ### 1. GET `/`
 
@@ -160,9 +162,9 @@ The application was manually tested on Safari and Google Chrome to verify functi
 
 Some improvements we'd like to make later on for this webpage is:
 
-- Adding a autofill search after typing 3 chracters to make it easy to find Pokemon
+- Adding an autofill search after typing 3 characters to make it easy to find Pokemon
 - Have users save more than one Pokemon Team
-- Adding a multiplayer game where users can connect and play against each others teams
+- Adding a multiplayer game where users can connect and play against each other's teams
 - Adding user accounts so users can create and manage their own individual Pokemon teams.
 
 ## Sources

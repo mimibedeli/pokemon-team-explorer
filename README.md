@@ -59,4 +59,4 @@ Potential Browsers:
 - Firefox
 - Safari
 
-_To learn more about the app development and installment instructions see [Developer Manual](docs/DeveloperManual.md)_
+_To learn more about the app development and installment instructions see [Developer Manual](docs/developermanual.md)_

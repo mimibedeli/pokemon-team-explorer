@@ -9,7 +9,7 @@ University of Maryland, College Park_
 
 ## **Project Overview**
 
-Pokemon Team Explorer is a web application that gives users a chance to disover Pokemon and see
+Pokemon Team Explorer is a web application that gives users a chance to discover Pokemon and see
 the different characteristics, base statistics to help build their own Pokemon team.
 
 ## **What Can Users Do?**
@@ -36,7 +36,7 @@ up to six Pokemon.
 
 - Search Pokemon by name using search bar
 - View Pokemon cards with their images and information.
-- Explore the pokemons types, abilities, heaight and weight
+- Explore the pokemons types, abilities, height and weight
 - Using Chart.js, view the Pokemon's base statistics
 - Add up to **6 Pokemon** to personal team
 - Remove Pokemon from team as desired
@@ -47,11 +47,10 @@ up to six Pokemon.
 - Calculates the average Base Stat Total (BST)
 - Visualize average team base stats using Chart.js
 - Posts a breakdown of Pokemon Types represented on the team.
-  |
 
 ## **Target Browser**
 
-Pokemon Team Explorer is a web-based application that users will access through their preferred web brower on a desktop or mobile device.
+Pokemon Team Explorer is a web-based application that users will access through their preferred web browser on a desktop or mobile device.
 
 Potential Browsers:
 

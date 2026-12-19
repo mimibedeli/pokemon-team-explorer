@@ -23,23 +23,47 @@ As mentioned before, one of the tools utilized is PokeAPI, a free public API tha
 
 ## Installation and Setup
 
-1. Clone the repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/mimibedeli/pokemon-team-explorer
 ```
 
-2. Change to project directory
+### 2. Change to project directory
 
 ```bash
 cd pokemon-team-explorer
 ```
 
-3. Install web dependencies
+### 3. Install web dependencies
 
 ```bash
 npm install
 ```
+
+### 4. Configure the environment variables
+
+Create a file called .env in the main project directory. Add the following environment variables using your Supabase project URL and backend API key:
+
+`SUPABASE_URL=insert_superbase_url`
+
+`SUPABASE_KEY=insert_superbase_key`
+
+**_The .env file contains sensitive information and is not meant to be uploaded to GitHub._**
+
+### 5. Set up the Supabase database
+
+Create a table called **pokemon_team** in Supabase with the following columns:
+
+| Column       | Data Type                               |
+| ------------ | --------------------------------------- |
+| id           | Integer                                 |
+| primary key  | automatically generated                 |
+| created_at   | Timestamp, defaults to the current time |
+| pokemon_id   | Integer                                 |
+| pokemon_name | Text                                    |
+
+The backend connects to this table to retrieve, add, and remove Pokemon.
 
 ## Running the Web Page
 
@@ -97,6 +121,36 @@ I want to choose Pikachu for my pokemon
 GET /api/pokemon/pikachu
 ```
 
+### 4. POST `/api/team`
+
+- **Purpose:** Adds a Pokemon to the team.
+- **Database:** Inserts Pokemon information into the pokemon_team table in Supabase.
+- Request Body:
+  - pokemonId - The ID of the Pokemon.
+  - pokemonName - The name of the Pokemon.
+
+- **Response:** Returns the newly added Pokemon record in JSON format.
+- **Error Response:** Returns status code 400 if required information is missing or the team already contains six Pokemon. Returns status code 500 if the database operation fails.
+
+### 5. `DELETE /api/team/:id`
+
+- **Purpose:** Removes a Pokemon from the team.
+- **Parameter:**
+  - id - The ID of the saved record in the Supabase table, not the Pokemon's PokeAPI ID.
+- **Database:** Deletes the selected record from the pokemon_team table.
+- **Response:** Returns the deleted record in JSON format.
+- **Error Response:** Returns status code 500 if the database operation fails.
+
+## Known Bugs and Limitations
+
+- The application currently uses a shared Pokemon team stored in Supabase rather than separate teams for individual users.
+
+- Users can only save one team containing up to six Pokemon.
+
+- The application does not currently have user accounts or authentication.
+
+- The application requires an internet connection to retrieve Pokemon information from PokeAPI and access the Supabase database.
+
 ## Future Development
 
 Some improvements we'd like to make later on for this webpage is:
@@ -104,6 +158,7 @@ Some improvements we'd like to make later on for this webpage is:
 - Adding a autofill search after typing 3 chracters to make it easy to find Pokemon
 - Have users save more than one Pokemon Team
 - Adding a multiplayer game where users can connect and play against each others teams
+- Adding user accounts so users can create and manage their own individual Pokemon teams.
 
 ## Sources
 

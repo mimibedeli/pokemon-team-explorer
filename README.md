@@ -47,18 +47,17 @@ up to six Pokemon.
 - Calculates the average Base Stat Total (BST)
 - Visualize average team base stats using Chart.js
 - Posts a breakdown of Pokemon Types represented on the team.
+  |
 
-## **Tools that were used for this project**
+## **Target Browser**
 
-| Technology      | Purpose                                                      |
-| --------------- | ------------------------------------------------------------ |
-| HTML            | Used for webpage structure                                   |
-| CSS             | Styling for webpage                                          |
-| JavaScript      | Interactive functionality                                    |
-| Node.js         | Used for Backend                                             |
-| Express.js      | Used for server and API Routes                               |
-| PokeAPI         | Pokemon API that contains Pokemon information and statistics |
-| Supabase        | Database Storage                                             |
-| Chart.js        | Used for data visualization for charts and base statistics   |
-| Swiper.js       | Used for featured Pokemon Carousel on Home Page              |
-| Bootstrap Icons | Decorative Interface                                         |
+Pokemon Team Explorer is a web-based application that users will access through their preferred web brower on a desktop or mobile device.
+
+Potential Browsers:
+
+- Google Chrome
+- Microsoft Edge
+- Firefox
+- Safari
+
+_To learn more about the app development and installment instructions see [Developer Manual](docs/DeveloperManual.md)_

@@ -57,13 +57,12 @@ Create a file called .env in the main project directory. Add the following envir
 
 Create a table called **pokemon_team** in Supabase with the following columns:
 
-| Column       | Data Type                               |
-| ------------ | --------------------------------------- |
-| id           | Integer                                 |
-| primary key  | automatically generated                 |
-| created_at   | Timestamp, defaults to the current time |
-| pokemon_id   | Integer                                 |
-| pokemon_name | Text                                    |
+| Column       | Data Type                                    |
+| ------------ | -------------------------------------------- |
+| id           | bigint, primary key, automatically generated |
+| created_at   | timestamptz, defaults to now()                |
+| pokemon_id   | bigint                                       |
+| pokemon_name | text                                         |
 
 The backend connects to this table to retrieve, add, and remove Pokemon.
 
@@ -142,6 +141,10 @@ GET /api/pokemon/pikachu
 - **Database:** Deletes the selected record from the pokemon_team table.
 - **Response:** Returns the deleted record in JSON format.
 - **Error Response:** Returns status code 500 if the database operation fails.
+
+## Testing
+
+The application was manually tested on Safari and Google Chrome to verify functionality and consistent styling across both browsers.
 
 ## Known Bugs and Limitations
 

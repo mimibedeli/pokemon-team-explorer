@@ -1,5 +1,7 @@
 # Developer Manual
 
+### Developers: Michelle Melendez, Jennifer Iraheta
+
 ## **Data Source**
 
 As mentioned before, one of the tools utilized is PokeAPI, a free public API that contains all Pokemon Informtion.
